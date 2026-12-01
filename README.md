@@ -1,1 +1,1 @@
-# lumo-edge-pro-
+# lumo-edge-pro
