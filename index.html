@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d1a">
+<link rel="manifest" href="manifest.webmanifest">
+<title>LUMO EDGE PRO</title>
+<style>
+:root{color-scheme:dark;--bg:#080d1a;--panel:#111a2d;--panel2:#17233b;--line:#263653;--muted:#9aabc7;--text:#f4f7ff;--green:#36d69a;--red:#ff6684;--yellow:#f7c76a;--purple:#b88cff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1430,#080d1a 48%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:20px 16px 12px;position:sticky;top:0;background:#080d1aee;backdrop-filter:blur(12px);z-index:2;border-bottom:1px solid var(--line)}
+.brand{font-weight:900;letter-spacing:1.5px;font-size:21px}.brand span{color:var(--purple)}.sub{color:var(--muted);font-size:11px;letter-spacing:1.2px;margin-top:3px}
+.wrap{padding:14px;max-width:900px;margin:auto}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.pill{font-size:11px;border:1px solid var(--line);padding:5px 9px;border-radius:20px;color:var(--muted)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--yellow);margin-right:6px}
+.card{background:linear-gradient(145deg,var(--panel),#0f1729);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 8px 28px #0003}
+h2{font-size:15px;margin:0 0 12px}h3{font-size:14px;margin:0}small,.muted{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--panel2);border-radius:12px;padding:11px}.stat b{display:block;font-size:18px}.stat small{font-size:10px}
+button,input,select{font:inherit}button{border:0;border-radius:10px;padding:11px 13px;font-weight:700;background:var(--purple);color:#100c1a}button.secondary{background:#263653;color:var(--text)}button:disabled{opacity:.45}
+input,select{background:#0a1222;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;width:100%;min-width:0}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;font-weight:600}
+.signal{font-weight:800;border-radius:8px;padding:5px 8px;display:inline-block;font-size:11px}.CALL{background:#123e36;color:var(--green)}.PUT{background:#451e30;color:var(--red)}.WAIT{background:#40351e;color:var(--yellow)}
+.bar{height:7px;background:#263653;border-radius:9px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:var(--purple)}
+details summary{cursor:pointer;font-weight:700} .notice{font-size:12px;line-height:1.5;color:#d6def0;background:#202c44;padding:11px;border-radius:10px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:24px}
+@media(max-width:420px){.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:15px}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="row between"><div><div class="brand">LUMO EDGE <span>PRO</span></div><div class="sub">OTC LIVE MARKET SCANNER · M1</div></div><span class="pill"><span class="dot" id="statusDot"></span><span id="status">NO DATA FEED</span></span></div></header>
+<main class="wrap">
+<section class="card">
+ <div class="row between"><h2>Scanner overview</h2><span class="pill">Signal only · No auto-trading</span></div>
+ <div class="stats">
+  <div class="stat"><small>PAIRS</small><b id="pairCount">0</b></div>
+  <div class="stat"><small>CALL</small><b id="callCount" style="color:var(--green)">0</b></div>
+  <div class="stat"><small>PUT</small><b id="putCount" style="color:var(--red)">0</b></div>
+ </div>
+ <p class="muted" id="lastUpdate" style="font-size:11px;margin-bottom:0">Waiting for a real OTC data provider.</p>
+</section>
+<section class="card">
+ <div class="row between"><h2>OTC pair scanner</h2><button id="scanBtn" class="secondary">Scan now</button></div>
+ <div class="row"><span class="pill">M1 candles</span><span class="pill">EMA 50 / 200</span><span class="pill">RSI 14</span><span class="pill">MACD 12/26/9</span></div>
+ <div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>ASSET</th><th>PRICE</th><th>SIGNAL</th><th>CONF.</th></tr></thead><tbody id="results"><tr><td colspan="4" class="muted">Connect a provider to start. No sample signals are shown.</td></tr></tbody></table></div>
+</section>
+<section class="card">
+ <details open><summary>Connect live OTC data</summary>
+ <p class="muted" style="font-size:12px;line-height:1.5">Add a third-party read-only OTC market-data endpoint. This app expects one-minute OHLC candles. It does not connect to your Pocket Option account.</p>
+ <label>REST endpoint template (use {symbol} for the pair)</label><input id="endpoint" placeholder="https://your-provider.example/api/candles?symbol={symbol}&interval=1m">
+ <label>API key (if your provider requires one)</label><input id="apiKey" type="password" autocomplete="off" placeholder="Provider API key">
+ <div class="grid2"><div><label>API key header name</label><input id="keyHeader" value="Authorization"></div><div><label>API key prefix</label><input id="keyPrefix" value="Bearer "></div></div>
+ <label>Symbols (comma-separated; must match provider's symbol names)</label><input id="symbols" value="EUR/USD OTC,GBP/USD OTC,USD/JPY OTC,AUD/USD OTC,EUR/JPY OTC">
+ <div class="grid2"><div><label>Refresh interval (seconds)</label><select id="refresh"><option>5</option><option selected>10</option><option>15</option><option>30</option><option>60</option></select></div><div><label>Minimum confidence</label><select id="minConf"><option value="60">60%</option><option value="65" selected>65%</option><option value="70">70%</option><option value="75">75%</option></select></div></div>
+ <div class="row" style="margin-top:13px"><button id="connectBtn">Connect scanner</button><button id="stopBtn" class="secondary">Stop</button></div>
+ <p id="feedMessage" class="muted" style="font-size:11px"></p>
+ </details>
+</section>
+<section class="card">
+ <details><summary>Import candles manually (CSV)</summary>
+ <p class="muted" style="font-size:12px">For testing or providers that export candles. CSV columns: time,open,high,low,close,volume. Upload one pair at a time.</p>
+ <label>Pair name</label><input id="manualSymbol" value="EUR/USD OTC">
+ <label>CSV file</label><input id="csvFile" type="file" accept=".csv,text/csv">
+ <button id="importBtn" class="secondary" style="margin-top:10px">Analyze CSV</button>
+ </details>
+</section>
+<section class="card">
+ <h2>How signals are scored</h2>
+ <p class="muted" style="font-size:12px;line-height:1.6">Trend (EMA 50/200), momentum (RSI and MACD), Bollinger position, and candle direction contribute to a rule-based score. CALL/PUT appears only when the score clears the selected threshold; otherwise the result is WAIT. Confidence is a rule score, not a measured probability of winning.</p>
+ <div class="notice">OTC prices are broker-defined quotes and may differ from ordinary forex-market prices. Confirm the same asset and candle on Pocket Option before considering any trade. Never treat a signal as a guarantee.</div>
+</section>
+</main>
+<footer>LUMO EDGE PRO · Research / decision-support tool · No orders are placed</footer>
+<script src="app.js"></script>
+</body></html>

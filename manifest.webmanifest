@@ -1,0 +1,9 @@
+{
+  "name": "LUMO EDGE PRO OTC Scanner",
+  "short_name": "LUMO EDGE",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d1a",
+  "theme_color": "#080d1a",
+  "icons": []
+}
